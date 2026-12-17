@@ -18,12 +18,12 @@ jobs:
           node-version: "20"
 
       - name: Instalar dependencias
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Instalar plataforma Android si no existe
         run: |
           if [ ! -d "android" ]; then
-            npm install --no-save @capacitor/android
+            npm install --no-save --legacy-peer-deps @capacitor/android
             npx cap add android
           fi
 
