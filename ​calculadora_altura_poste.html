@@ -6,8 +6,7 @@
   <meta name="theme-color" content="#2563eb" />
   <link rel="icon" type="image/png" sizes="1024x1024" href="icon.png" />
   <link rel="apple-touch-icon" sizes="1024x1024" href="icon.png" />
-  <link rel="manifest" href="manifest.json" />
-  <title>Calculadora de Altura de Poste</title>
+  <title>Altura de un Poste</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -700,12 +699,12 @@
     </section>
 
     <details class="tech-note">
-      <summary>Nota técnica: convertir a app nativa o PWA</summary>
+      <summary>Nota técnica: app nativa (Capacitor)</summary>
       <div class="note-body">
         <ul>
-          <li><strong>HTTPS obligatorio:</strong> En iOS (Safari) y Android (Chrome), <code>DeviceOrientationEvent</code> requiere contexto seguro (<code>https://</code> o <code>localhost</code>). Si se abre como archivo local <code>file://</code>, el navegador suele bloquear el sensor.</li>
-          <li><strong>Icono 1024×1024:</strong> Coloca tu <code>icon.png</code> de 1024×1024 px en la raíz; se enlaza en el HTML, en <code>manifest.json</code> y en <code>deploy-pages.yml</code>.</li>
-          <li><strong>Empaquetado nativo (Capacitor / Cordova):</strong> Puedes envolver este HTML con Capacitor y usar <code>@capacitor/motion</code> y <code>@capacitor/assets</code> con tu <code>icon.png</code> de 1024×1024.</li>
+          <li><strong>Empaquetado nativo:</strong> Este archivo se copia como <code>www/index.html</code> mediante <code>npm run cap:sync</code> para compilar la app Android con Capacitor.</li>
+          <li><strong>Icono 1024×1024:</strong> Coloca tu <code>icon.png</code> de 1024×1024 px en la raíz del proyecto y genera los iconos nativos con <code>npx @capacitor/assets generate</code>.</li>
+          <li><strong>Sensores:</strong> Puedes usar el inclinómetro integrado o conectar el plugin <code>@capacitor/motion</code> para mayor estabilidad nativa.</li>
         </ul>
       </div>
     </details>
@@ -972,12 +971,12 @@
     async function startSensor() {
       hideSensorMsg();
 
-      if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
-        showSensorMsg('Aviso: esta página no está bajo HTTPS. La mayoría de navegadores móviles bloquean el sensor sin HTTPS.', 'warning');
+      if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1' && location.protocol !== 'capacitor:') {
+        showSensorMsg('Aviso: fuera de contexto seguro o app nativa el navegador puede bloquear el sensor.', 'warning');
       }
 
       if (typeof window.DeviceOrientationEvent === 'undefined') {
-        showSensorMsg('Este navegador o equipo no soporta la API DeviceOrientationEvent. Introduce el ángulo manualmente.', 'danger');
+        showSensorMsg('Este dispositivo no expone DeviceOrientationEvent. Introduce el ángulo manualmente.', 'danger');
         return;
       }
 
@@ -1032,4 +1031,4 @@
     calcularTrig();
   </script>
 </body>
-                </html>
+</html>
