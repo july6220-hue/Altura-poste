@@ -57,7 +57,10 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew --stop || true
+          rm -rf ~/.gradle/caches/jars-9/*.lock || true
+          ./gradlew wrapper --distribution-type all --gradle-version 8.5
+          ./gradlew assembleDebug --no-daemon
 
       - name: Subir APK generado
         uses: actions/upload-artifact@v4
