@@ -1,18 +1,17 @@
 {
-  "name": "Altura de un Poste",
-  "short_name": "AlturaPoste",
-  "description": "Calcula la altura de un poste mediante la sombra (Teorema de Tales) o con el inclinómetro del móvil.",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#f1f5f9",
-  "theme_color": "#2563eb",
-  "orientation": "portrait",
-  "icons": [
-    {
-      "src": "icon.png",
-      "sizes": "1024x1024",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ]
+  "name": "altura-poste-app",
+  "version": "1.0.0",
+  "description": "App nativa para calcular la altura de un poste con sombras o inclinómetro",
+  "scripts": {
+    "prepare:www": "node -e \"const fs=require('fs'); fs.mkdirSync('www',{recursive:true}); fs.copyFileSync('calculadora_altura_poste.html','www/index.html'); if(fs.existsSync('icon.png')) fs.copyFileSync('icon.png','www/icon.png');\"",
+    "cap:sync": "npm run prepare:www && cap sync"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/motion": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/assets": "^3.0.0"
+  }
 }
