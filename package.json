@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "App nativa para calcular la altura de un poste con sombras o inclinómetro",
   "scripts": {
-    "prepare:www": "node -e \"const fs=require('fs'); fs.mkdirSync('www',{recursive:true}); fs.copyFileSync('calculadora_altura_poste.html','www/index.html'); if(fs.existsSync('icon.png')) fs.copyFileSync('icon.png','www/icon.png');\"",
+    "prepare:www": "node -e \"const fs=require('fs'); fs.mkdirSync('www',{recursive:true}); fs.copyFileSync('index.html','www/index.html'); if(fs.existsSync('icon.png')) fs.copyFileSync('icon.png','www/icon.png');\"",
     "cap:sync": "npm run prepare:www && cap sync"
   },
   "dependencies": {
