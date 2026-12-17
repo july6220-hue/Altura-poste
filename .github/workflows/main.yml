@@ -20,8 +20,17 @@ jobs:
       - name: Instalar dependencias
         run: npm install --legacy-peer-deps
 
-      - name: Instalar plataforma Android si no existe
+      - name: Crear configuración de Capacitor y plataforma Android
         run: |
+          if [ ! -f "capacitor.config.json" ]; then
+            cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.july6220.alturaposte",
+            "appName": "AlturaPoste",
+            "webDir": "www"
+          }
+          EOF
+          fi
           if [ ! -d "android" ]; then
             npm install --no-save --legacy-peer-deps @capacitor/android
             npx cap add android
