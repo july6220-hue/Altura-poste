@@ -17,7 +17,6 @@
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
       --primary-soft: #eff6ff;
-      --accent: #0ea5e9;
       --success: #16a34a;
       --success-soft: #f0fdf4;
       --warning: #d97706;
@@ -443,57 +442,6 @@
       font-family: ui-monospace, monospace;
       margin-top: 2px;
     }
-
-    details.tech-note {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      font-size: 0.86rem;
-      color: #475569;
-    }
-
-    details.tech-note summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--text);
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    details.tech-note summary::after {
-      content: "+";
-      font-size: 1.1rem;
-      color: var(--muted);
-    }
-
-    details.tech-note[open] summary::after {
-      content: "−";
-    }
-
-    details.tech-note .note-body {
-      margin-top: 10px;
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-    }
-
-    details.tech-note ul {
-      padding-left: 18px;
-      margin-top: 6px;
-    }
-
-    details.tech-note li {
-      margin-bottom: 5px;
-    }
-
-    code {
-      background: #f1f5f9;
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-size: 0.82rem;
-    }
   </style>
 </head>
 <body>
@@ -697,17 +645,6 @@
         </div>
       </div>
     </section>
-
-    <details class="tech-note">
-      <summary>Nota técnica: app nativa (Capacitor)</summary>
-      <div class="note-body">
-        <ul>
-          <li><strong>Empaquetado nativo:</strong> Este archivo (<code>index.html</code>) se copia a <code>www/index.html</code> mediante <code>npm run cap:sync</code> para compilar la app Android con Capacitor.</li>
-          <li><strong>Icono 1024×1024:</strong> Coloca tu <code>icon.png</code> de 1024×1024 px en la raíz del proyecto para generar los iconos nativos.</li>
-          <li><strong>Sensores:</strong> Puedes usar el inclinómetro integrado o conectar el plugin <code>@capacitor/motion</code> para mayor estabilidad nativa.</li>
-        </ul>
-      </div>
-    </details>
   </div>
 
   <script>
